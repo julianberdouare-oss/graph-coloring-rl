@@ -26,7 +26,7 @@ Three pieces stacked:
 
 ## Results
 
-CSV outputs in repo (`eval_ppo_w5.csv` through `eval_ppo_w9.csv`, plus `eval_ppo_legacy.csv`). Window size 7 was the sweet spot in the ablation. PPO matches or beats DSATUR on a meaningful fraction of evaluated graphs, never below DSATUR on average across density bins.
+CSV outputs in repo (`eval_ppo_w5.csv` through `eval_ppo_w9.csv`, plus `eval_ppo_legacy.csv`). Window size 7 was the sweet spot in the ablation: it ties DSATUR on 6 of 7 graphs and uses one extra color on queen8_8. No run beats DSATUR on any graph yet, and the 128-node run (W=8) loses on all 21 graphs. Full table and caveats in [NOTES.md](NOTES.md) and [APPROACHES.md](APPROACHES.md).
 
 Window size ablation results live in the CSVs. `compare_window_sizes.py` reproduces the head-to-head table.
 
@@ -40,6 +40,8 @@ train_ppo.py           ppo training entry point (cli args for window size, times
 evaluate_ppo.py        eval harness with csv/markdown/excel outputs
 compare_window_sizes.py  head-to-head W=5/7/9 vs dsatur
 DESIGN.md              architecture notes on the slot window
+APPROACHES.md          decision log: every approach tried or considered, why, and what happened
+NOTES.md               dec 2026 status review and grpo plan
 dimacs_all/            dimacs benchmark instances
 eval_ppo_w*.csv        evaluation results per window size
 ```
@@ -63,7 +65,7 @@ python evaluate_ppo.py
 
 Trained weights are checked in, so evaluation runs without retraining: `gnn_small.pt` (pretrained encoder), `ppo_gnn_model.zip` (legacy fixed palette) and `ppo_gnn_model_w{5,7,8,9}.zip` (slot window runs). The training scripts dont set seeds yet, so retraining wont reproduce these exactly.
 
-See [NOTES.md](NOTES.md) for a Dec 2026 status review and the GRPO plan.
+See [NOTES.md](NOTES.md) for a Dec 2026 status review and the GRPO plan, and [APPROACHES.md](APPROACHES.md) for the reasoning behind each design decision and what was tested.
 
 ## Notes
 

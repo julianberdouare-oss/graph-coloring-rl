@@ -52,7 +52,7 @@ Code touchpoints in `gnn_ppo_env.py`:
 Eval observations:
 
 - Window on at eval, trained without it: on hard graphs (queen6/7) got fewer colors than fixed 7 (11 and 14 vs 12 and 20). The window keeps offering reuse options. But on easier graphs the same policy did worse, because slot semantics werent learned.
-- Training with window on: policy actually learns "slot 1 = most reused valid color, ..." and can both stay valid and beat DSATUR on more instances. This is the version that ships.
+- Training with window on: policy actually learns "slot 1 = most reused valid color, ..." and stays valid while matching DSATUR on most small instances (W=7 ties on 6 of 7). It doesnt beat DSATUR on any graph yet, see NOTES.md and APPROACHES.md. This is the version that ships.
 
 ---
 

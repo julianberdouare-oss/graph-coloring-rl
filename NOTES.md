@@ -68,7 +68,7 @@ Past 128 nodes the le450 family also has a gap, for example le450_5a (DSATUR 10,
 
 ## GRPO plan
 
-What GRPO changes: for each graph, sample a group of G complete colorings with the current policy, score each one, and give every action in a rollout the advantage (score - group mean) / group std. There is no critic. The clipped policy update is the same as PPO. This suits a single end-of-episode reward, and constant reward terms cancel out on their own. GRPO comes from DeepSeekMath (Shao et al., 2024). The closest prior work in combinatorial optimization is POMO (Kwon et al., NeurIPS 2020), which uses a shared baseline over multiple rollouts for TSP and vehicle routing. Cite it as related work.
+What GRPO changes: for each graph, sample a group of G complete colorings with the current policy, score each one, and give every action in a rollout the advantage (score - group mean) / group std. There is no critic. The clipped policy update is the same as PPO. This suits a single end-of-episode reward, and constant reward terms cancel out on their own. GRPO comes from DeepSeekMath (Shao et al., 2024). The closest prior work in combinatorial optimization is POMO (Kwon et al., NeurIPS 2020), which uses a shared baseline over multiple rollouts for TSP and vehicle routing, so it's worth citing as related work.
 
 Steps, in order:
 
@@ -79,17 +79,16 @@ Steps, in order:
 5. **A fair eval protocol.**
    - Greedy (argmax) rollout vs DSATUR.
    - Best of K sampled rollouts vs DSATUR with K random tie-breaking restarts, so both sides get the same number of tries.
-   - TabuCol or HEA results as a reference ceiling.
+   - TabuCol results as a reference ceiling.
    - Report against known chromatic numbers and focus claims on graphs where DSATUR is above them.
    - Fixed seeds, mean over at least 3 training seeds.
 
-## For the discussion with the prof
+## Open issue: the DP framing
 
-- **The DP framing is worth making precise.** Coloring doesn't have optimal substructure in the usual DP sense. Restricting an optimal coloring of G to a subgraph H gives a valid coloring of H that can use more than chi(H) colors, and gluing optimal colorings of overlapping subgraphs can force extra colors where they meet. So the composition step is where all the hardness sits, and it's the part the current setup gives the least information to (static embeddings, flattened MLP). Expect a mathematician to push on exactly that.
-- **The link to genetic algorithms.** One of the strongest classical coloring heuristics is a genetic algorithm: the Hybrid Evolutionary Algorithm of Galinier and Hao (Journal of Combinatorial Optimization, 1999). It keeps a population of colorings, combines parents with Greedy Partition Crossover (the child inherits whole color classes alternately from each parent), then improves each child with TabuCol local search. GRPO's group of sampled colorings works like a population with selection but no crossover. A natural hybrid is to use the learned policy to build the starting population, or to recolor the leftover nodes after crossover. That second option is close to the "stitch together locally good pieces" idea.
+The DP framing needs to be made more precise. Coloring doesn't have optimal substructure in the usual DP sense. Restricting an optimal coloring of G to a subgraph H gives a valid coloring of H that can use more than chi(H) colors, and gluing optimal colorings of overlapping subgraphs can force extra colors where they meet. So the composition step is where all the hardness sits, and it's the part the current setup gives the least information to (static embeddings, flattened MLP).
 
 ## Housekeeping
 
-- The README results paragraph should be brought in line with the table above.
+- ~~The README results paragraph should be brought in line with the table above.~~ Done, along with the matching line in DESIGN.md. The full decision log is in APPROACHES.md.
 - `dimacs_all/` contains a Journal of Combinatorial Optimization paper PDF. Check whether it's open access before keeping it in a public repo; if it isn't, swap it for a link.
 - Older copies of this code are still on the desktop under `foundations of AI/research paper variations/` and were not uploaded. They are superseded by this repo.

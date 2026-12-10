@@ -61,7 +61,9 @@ python train_ppo.py
 python evaluate_ppo.py
 ```
 
-Trained model weights (`ppo_gnn_model*.zip`) are not checked in. Training takes a while; results are reproducible from the seeds in `train_ppo.py`.
+Trained weights are checked in, so evaluation runs without retraining: `gnn_small.pt` (pretrained encoder), `ppo_gnn_model.zip` (legacy fixed palette) and `ppo_gnn_model_w{5,7,8,9}.zip` (slot window runs). The training scripts dont set seeds yet, so retraining wont reproduce these exactly.
+
+See [NOTES.md](NOTES.md) for a Dec 2026 status review and the GRPO plan.
 
 ## Notes
 
